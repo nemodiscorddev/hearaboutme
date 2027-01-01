@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Request a sponsored stream or short video with ItzIran.">
+  <title>Book ItzIran · HearAboutMe</title>
+  <link rel="stylesheet" href="./booking.css">
+  <script defer src="./booking.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span aria-hidden="true">H</span> HearAboutMe</a>
+    <a class="back-link" href="../ItzIran/index.html">← ItzIran’s profile</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <img src="../ItzIran/avatar.png" alt="" width="64" height="64">
+      <div>
+        <h1 id="page-title">Book ItzIran</h1>
+        <p>Sponsored DonutSMP streams and short videos.</p>
+        <p class="audience"><strong>100 average viewers</strong> across Twitch, YouTube, and TikTok.</p>
+      </div>
+    </section>
+
+    <form id="book" class="booking" aria-label="Promotion request">
+      <section class="booking-details" aria-labelledby="details-title">
+        <h2 id="details-title">Campaign details</h2>
+        <div class="fields">
+          <div><label for="project">Server or project</label><input id="project" name="project" maxlength="100" required></div>
+          <div><label for="server">Server IP or website <span>Optional</span></label><input id="server" name="server" maxlength="180" placeholder="play.example.com"></div>
+          <div><label for="discord">Discord username</label><input id="discord" name="discord" maxlength="40" autocomplete="off" placeholder="@username" required></div>
+          <div class="full"><label for="notes">What would you like promoted?</label><textarea id="notes" name="notes" rows="4" maxlength="800" required placeholder="Tell ItzIran about your server, launch, or campaign."></textarea></div>
+        </div>
+        <fieldset class="schedule">
+          <legend>Preferred schedule</legend>
+          <div class="calendar-title">
+            <p id="date-selection" aria-live="polite">Flexible date</p>
+            <button type="button" id="clear-date" hidden>Clear date</button>
+          </div>
+          <div class="calendar-nav">
+            <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+            <strong id="calendar-month" aria-live="polite"></strong>
+            <button type="button" id="next-month" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-grid" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="calendar-grid" id="calendar-days" aria-label="Pick a preferred date"></div>
+          <input type="hidden" name="date" id="date">
+          <label for="time">Preferred time in Serbia <span>Optional</span></label>
+          <input id="time" name="time" type="time">
+          <p class="note" id="timezone"></p>
+        </fieldset>
+      </section>
+
+      <section class="booking-options" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">Format and pricing</h2>
+        <fieldset class="formats">
+          <legend class="visually-hidden">Promotion format</legend>
+          <label class="format">
+            <input type="radio" name="format" value="stream" checked>
+            <span><strong>Sponsored stream</strong><small>$75/hr · $65/hr over 10 hours</small></span>
+          </label>
+          <label class="format">
+            <input type="radio" name="format" value="short">
+            <span><strong>Short video</strong><small>$165 per video</small></span>
+          </label>
+        </fieldset>
+        <div id="hours-row" class="quantity">
+          <label for="hours">Total stream hours</label>
+          <input id="hours" name="hours" type="number" min="0.01" step="any" value="1" required>
+        </div>
+        <div id="shorts-row" class="quantity" hidden>
+          <label for="shorts">Number of videos</label>
+          <input id="shorts" name="shorts" type="number" min="1" step="1" value="1" required disabled>
+        </div>
+        <div class="estimate">
+          <div><strong>Estimated total</strong><small id="rate">$75.00 per hour</small></div>
+          <output id="total" for="hours shorts" aria-live="polite">$75.00</output>
+        </div>
+        <button class="primary" type="submit">Review request <span aria-hidden="true">↗</span></button>
+        <p class="note"><strong>You cover all fees.</strong> The estimate excludes any applicable fees.</p>
+        <p class="note">ItzIran will confirm the booking on Discord.</p>
+      </section>
+    </form>
+    <noscript><p><a href="https://discord.com/users/1344744119288856598">Contact ItzIran on Discord</a> to request a promotion.</p></noscript>
+  </main>
+
+  <dialog id="review" aria-labelledby="review-title">
+    <form method="dialog" class="dialog-heading">
+      <h2 id="review-title">Review your request</h2>
+      <button aria-label="Close request preview">×</button>
+    </form>
+    <p class="note">Review your details before sending the request to ItzIran’s Discord.</p>
+    <textarea id="brief" rows="11" readonly aria-label="Promotion brief"></textarea>
+    <div class="dialog-actions">
+      <button type="button" class="primary" id="send-booking">Send booking request</button>
+      <button type="button" class="secondary" id="copy-brief">Copy brief</button>
+      <a class="secondary" id="manual-contact" href="https://discord.com/users/1344744119288856598" target="_blank" rel="noopener" hidden>Open Discord ↗</a>
+    </div>
+    <p id="copy-status" class="note" role="status"></p>
+  </dialog>
+</body>
+</html>

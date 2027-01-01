@@ -1,0 +1,235 @@
+.itziran .gaming-link-page {
+  background: radial-gradient(ellipse at 50% 12%, #414141, #101010 72%);
+  color: #fff;
+  min-height: 100svh;
+}
+.itziran .gaming-background-video { visibility: hidden; }
+.itziran .gaming-background-video.is-ready { visibility: visible; }
+.itziran .gaming-background-shade { background: #0006; }
+.itziran .gaming-profile-card {
+  aspect-ratio: auto;
+  min-height: min(680px, calc(100vw - 48px));
+  max-height: none;
+  background: #161616b8;
+  box-shadow: 0 28px 80px #0007;
+  backdrop-filter: blur(10px);
+}
+.itziran .gaming-card-topbar { justify-content: space-between; gap: 8px; height: 54px; }
+.itziran .profile-home, .itziran .profile-pill, .itziran .clip-picker { font: 700 12px system-ui, sans-serif; }
+.itziran .profile-pill {
+  color: #fff;
+  background: #222;
+  border: 1px solid #666;
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.itziran .profile-pill[aria-pressed="true"] { background: #fff; color: #111; }
+.itziran .profile-pill:disabled { opacity: .45; cursor: default; }
+.itziran .gaming-profile-main { padding-block: 12px 8px; }
+.itziran .gaming-avatar {
+  background: linear-gradient(145deg, #444, #151515);
+  color: white;
+  font: 750 34px system-ui, sans-serif;
+  letter-spacing: -.08em;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 0;
+}
+.itziran .gaming-profile-card h1 { background: none; color: #fff; }
+.itziran .gaming-tagline { color: #ddd; margin: 8px 0 14px; }
+.itziran .community-card {
+  width: min(100%, 295px);
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #666;
+  border-radius: 14px;
+  background: #181818c9;
+}
+.itziran .community-card:hover { background: #303030; }
+.itziran .community-icon { background: #eee; color: #151515; border-radius: 50%; display: grid; place-items: center; height: 40px; font-weight: 800; }
+.itziran .community-card small { display: block; color: #ddd; margin-top: 3px; }
+.itziran .gaming-socials-inline { margin: 15px 0 16px; }
+.itziran .gaming-socials-inline a { background: #ffffff0d; }
+.itziran .gaming-socials-inline a:hover { background: #ffffff30; }
+.itziran .music-player {
+  width: min(100%, 540px);
+  background: #151515c9;
+  grid-template-columns: 48px minmax(0, 1fr) repeat(3, 34px);
+  gap: 8px;
+}
+.itziran .album-art { width: 48px; height: 48px; background: #303030; color: #fff; cursor: default; }
+.itziran .track-title { display: block; cursor: default; }
+.itziran .track-progress { display: block; width: 100%; accent-color: #eee; }
+.itziran .track-control.play { color: #111; }
+.itziran .clip-picker { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.itziran .clip-picker input { max-width: 100%; color: #ddd; font: inherit; }
+.itziran .profile-status { margin: 8px 0 0; color: #ddd; font-size: 12px; }
+.itziran .profile-status:empty { display: none; }
+.itziran :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+
+.itziran .clip-controls {
+  position: fixed;
+  z-index: 3;
+  right: clamp(12px, 3vw, 24px);
+  bottom: clamp(12px, 3vw, 24px);
+  display: flex;
+  gap: 8px;
+}
+.itziran [hidden] { display: none; }
+.itziran:has(#streamer-profile[hidden]) .gaming-background-shade { display: none; }
+
+.itziran .cat-background {
+  position: fixed;
+  inset: 0;
+  background: #101010 url("./cat-background.png") center / cover no-repeat;
+  filter: grayscale(1);
+}
+.itziran .gaming-background-video { z-index: 1; }
+.itziran .gaming-avatar {
+  object-fit: cover;
+  object-position: center 35%;
+  filter: grayscale(1);
+}
+.itziran .profile-about {
+  width: min(100%, 440px);
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #fff3;
+  border-radius: 14px;
+  background: #161616b8;
+}
+.itziran .profile-about h2 { margin: 0 0 6px; font-size: 17px; }
+.itziran .profile-about p { margin: 0; color: #ddd; font-size: 14px; line-height: 1.6; }
+
+.itziran .gaming-profile-card { width: min(900px, 100%); min-height: 0; }
+.itziran .profile-columns { width: 100%; padding: 0 20px 16px; }
+.itziran .minecraft-panel {
+  grid-area: skin;
+  text-align: center;
+  min-width: 0;
+  padding: 22px 12px;
+  background: #161616d9;
+  border: 1px solid #fff3;
+  border-radius: 24px;
+}
+.itziran .minecraft-panel h2 { font-size: 18px; margin: 0 0 8px; }
+.itziran .minecraft-panel p { margin: 8px 0; color: #ddd; font-size: 12px; }
+.itziran .minecraft-sources { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 12px; }
+.itziran .minecraft-sources a { text-decoration: underline; text-underline-offset: 3px; }
+.itziran .skin-preview {
+  display: grid;
+  place-items: center;
+  height: 190px;
+  border-radius: 14px;
+  background: radial-gradient(ellipse, #424242, #242424);
+  perspective: 540px;
+  touch-action: none;
+  cursor: grab;
+}
+.itziran .skin-preview:active { cursor: grabbing; }
+.itziran .skin-model, .itziran .skin-part { position: relative; transform-style: preserve-3d; }
+.itziran .skin-part, .itziran .skin-face { position: absolute; top: 0; left: 0; }
+.itziran .skin-face {
+  background-image: url("./skin.png");
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+}
+.itziran img.community-icon { display: block; width: 40px; height: 40px; object-fit: cover; }
+.itziran .hire-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: white;
+  color: #161616;
+  font-size: 13px;
+  font-weight: 800;
+}
+.itziran .hire-button:hover { background: #ddd; }
+.itziran:has(#streamer-profile[hidden]) .cat-background { visibility: hidden; }
+.itziran:has(#streamer-profile[hidden]) .gaming-link-page { background: #101010; }
+@media (max-width: 680px) {
+  .itziran .profile-columns { padding: 0 14px 18px; }
+  .itziran .gaming-profile-main { padding-inline: 0; }
+}
+
+
+.itziran .profile-portrait {
+  display: grid;
+  grid-template-columns: 30px auto 30px;
+  align-items: center;
+  column-gap: 10px;
+  margin-bottom: 12px;
+}
+.itziran .profile-badge {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+.itziran .profile-badge:hover img, .itziran .profile-badge:focus img { transform: scale(1.12); }
+.itziran .profile-badge img { display: block; object-fit: contain; }
+.itziran .badge-tooltip {
+  position: absolute;
+  z-index: 4;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -6px);
+  padding: 5px 10px;
+  border: 1px solid #fff4;
+  border-radius: 7px;
+  background: #111;
+  color: #fff;
+  font: 700 12px/1.35 system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+.itziran .profile-badge:is(:hover, :focus) .badge-tooltip { visibility: visible; }
+
+.itziran .profile-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template: "skin card" / minmax(220px, 250px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: min(100%, 900px);
+}
+.itziran .profile-layout[hidden] { display: none; }
+.itziran .profile-layout .gaming-profile-card { grid-area: card; width: 100%; }
+.itziran .gaming-card-topbar .view-count {
+  position: static;
+  background: #ffffff0d;
+  min-height: 36px;
+  padding-inline: 12px;
+}
+@media (max-width: 760px) {
+  .itziran .profile-layout {
+    grid-template: "card" "skin" / minmax(0, 1fr);
+    width: min(100%, 630px);
+  }
+  .itziran .minecraft-panel { width: min(100%, 270px); justify-self: start; }
+}
+
+@media (max-width: 390px) {
+  .itziran .music-player { grid-template-columns: minmax(0, 1fr) repeat(3, 34px); }
+  .itziran .album-art { display: none; }
+}
+
+.itziran .crystal-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+  object-fit: contain;
+}
