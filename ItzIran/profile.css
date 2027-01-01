@@ -200,10 +200,10 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template: "skin card" / minmax(220px, 250px) minmax(0, 1fr);
+  grid-template: "skin card ." / minmax(140px, 1fr) minmax(0, 630px) minmax(140px, 1fr);
   align-items: center;
   gap: 20px;
-  width: min(100%, 900px);
+  width: min(100%, 1160px);
 }
 .itziran .profile-layout[hidden] { display: none; }
 .itziran .profile-layout .gaming-profile-card { grid-area: card; width: 100%; }
@@ -232,4 +232,24 @@
   height: 20px;
   vertical-align: -4px;
   object-fit: contain;
+}
+
+.itziran .gaming-card-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.itziran .gaming-card-topbar .view-count { justify-self: end; }
+.itziran .profile-volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 106px);
+  font-size: 14px;
+}
+.itziran .profile-volume input { min-width: 0; width: 100%; margin: 0; accent-color: #fff; cursor: pointer; }
+.itziran .music-player .album-art { overflow: hidden; }
+.itziran #track-cover { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.56); }
+@media (max-width: 390px) {
+  .itziran .music-player { grid-template-columns: 36px minmax(0, 1fr) repeat(3, 30px); gap: 4px; }
+  .itziran .music-player .album-art { display: block; width: 36px; height: 36px; }
 }
