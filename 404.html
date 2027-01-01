@@ -1,22 +1,27 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Redirecting...</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found · HearAboutMe</title>
   </head>
   <body>
+    <main>
+      <h1>Page not found</h1>
+      <p><a href="https://hearabout.me/">Return to HearAboutMe</a></p>
+    </main>
     <script>
-      (function () {
-        var parts = window.location.pathname.split("/").filter(Boolean);
-        var profile = parts.find(function (part) {
-          return part === "N3moz" || part === "OwenBates";
-        });
-        var profileIndex = profile ? parts.indexOf(profile) : -1;
-        var base = profileIndex > 0 ? "/" + parts.slice(0, profileIndex).join("/") : "";
-        var target = base + "/?profile=" + encodeURIComponent(profile || "");
-        window.location.replace(target);
-      })();
+      const segments = location.pathname.split("/").filter(Boolean);
+      const repository = location.hostname.endsWith(".github.io") && segments[0] === "hearaboutme";
+      const root = repository ? "/hearaboutme/" : "/";
+      const request = segments.slice(repository ? 1 : 0);
+      const names = ["N3moz", "ItzIran", "OwenBates"];
+      const profile = names.find((name) => name.toLowerCase() === request[0]?.toLowerCase());
+      if (profile && (request.length === 1 || (request.length === 2 && request[1] === "index.html"))) {
+        const target = new URL(root + profile + "/", location.origin);
+        target.hash = location.hash;
+        if (target.href !== location.href) location.replace(target.href);
+      }
     </script>
   </body>
 </html>

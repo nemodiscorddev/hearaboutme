@@ -6,6 +6,12 @@
     <meta name="theme-color" content="#12131b">
     <meta name="description" content="Get in touch with N3moz on Discord.">
     <title>Contact N3moz · HearAboutMe</title>
+    <script>
+      const name = new URLSearchParams(location.search).get("profile");
+      const profiles = ["N3moz", "ItzIran", "OwenBates"];
+      const profile = profiles.find((item) => item.toLowerCase() === name?.toLowerCase());
+      if (profile) location.replace(new URL("./" + profile + "/" + location.hash, location.href));
+    </script>
     <style>
       * { box-sizing: border-box; }
       body {

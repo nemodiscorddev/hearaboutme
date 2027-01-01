@@ -1,26 +1,29 @@
 # HearAboutMe
 
-A static dual-profile portfolio for Owen Bates and N3moz.
+Each profile has a named URL:
+
+- [hearabout.me/N3moz](https://hearabout.me/N3moz)
+- [hearabout.me/ItzIran](https://hearabout.me/ItzIran)
+- [hearabout.me/OwenBates](https://hearabout.me/OwenBates)
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder with:
+From the project folder, run:
 
 ```powershell
-python -m http.server 8000
+python ItzIran/preview.py --port 8765
 ```
 
-Then visit:
-
-- `http://localhost:8000/`
-- `http://localhost:8000/?profile=OwenBates`
-- `http://localhost:8000/?profile=N3moz`
+Open the same profile paths at `http://127.0.0.1:8765`.
 
 ## GitHub Pages
 
-1. Push this folder to a GitHub repository.
-2. In repository settings, open **Pages**.
-3. Set the source to **Deploy from a branch**, choose `main`, and select the root folder.
-4. Optionally configure the `hearabout.me` custom domain in the Pages settings.
+Push `main` to the GitHub repository and configure Pages to publish from the root
+of that branch. The existing `CNAME` sets the custom domain to `hearabout.me`.
 
-The site supports `/OwenBates` and `/N3moz` on a custom domain or repository Pages URL.
+GitHub Pages may append a trailing slash when serving a profile directory. Each
+profile loads directly from its named path.
+
+The local Python server handles the shared view count and Discord webhook.
+GitHub Pages serves the profiles and booking form as static files, with manual
+Discord delivery available through the copy-brief option.
